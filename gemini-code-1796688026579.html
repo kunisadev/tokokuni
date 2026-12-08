@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kunisa Digital Store — Simulasi CAT CPNS & Template Produktivitas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Palet Warna Utama Pilihan Anda */
+      --amber: #D98327;
+      --amber-dark: #b86b1b;
+      --amber-soft: #fdf3e7;
+      --cream: #ECE8AF;
+      --cream-light: #faf8ec;
+      --cream-card: #ffffff;
+      --leaf: #4A943E;
+      --leaf-soft: #eaf5e8;
+      --forest: #186049;
+      --forest-dark: #104534;
+
+      /* Warna Netral & Teks */
+      --text-main: #182b24;
+      --text-muted: #52665e;
+      --border: rgba(24, 96, 73, 0.14);
+      --shadow-sm: 0 4px 14px rgba(24, 96, 73, 0.06);
+      --shadow-md: 0 12px 28px rgba(24, 96, 73, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream-light);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAVBAR */
+    header {
+      background: rgba(250, 248, 236, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 12px 20px;
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--forest);
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--forest), var(--leaf));
+      color: var(--cream);
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(24, 96, 73, 0.2);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--forest);
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-portal-btn {
+      background: var(--forest);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .nav-portal-btn:hover {
+      background: var(--forest-dark);
+      transform: translateY(-1px);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background: linear-gradient(160deg, var(--forest) 0%, #14533f 65%, #1d6b52 100%);
+      color: #ffffff;
+      padding: 42px 20px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(236, 232, 175, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(236, 232, 175, 0.18);
+      border: 1px solid rgba(236, 232, 175, 0.4);
+      color: var(--cream);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: 34px;
+      line-height: 1.2;
+      color: #ffffff;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .hero h1 span {
+      color: var(--cream);
+    }
+
+    .hero p {
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 560px;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #ffffff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(217, 131, 39, 0.35);
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-amber:hover {
+      background: var(--amber-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-cream-outline {
+      background: rgba(236, 232, 175, 0.12);
+      color: var(--cream);
+      border: 1.5px solid rgba(236, 232, 175, 0.5);
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .btn-cream-outline:hover {
+      background: rgba(236, 232, 175, 0.22);
+    }
+
+    /* HERO FEATURED BUNDLE CARD */
+    .hero-highlight {
+      background: var(--cream);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .hh-badge {
+      display: inline-block;
+      background: var(--amber);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .hero-highlight h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 19px;
+      color: var(--forest);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .hero-highlight p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .hh-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hh-price-row strong {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--forest);
+    }
+
+    .hh-price-row del {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* MAIN CONTAINER */
+    main {
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+
+    /* FILTER & SEARCH BAR */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .cat-btn {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .cat-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--cream);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 240px;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--leaf);
+    }
+
+    /* PRODUCT GRID */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-cover {
+      height: 136px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .cover-forest {
+      background: linear-gradient(135deg, var(--forest), #217a5e);
+      color: #ffffff;
+    }
+
+    .cover-leaf {
+      background: linear-gradient(135deg, var(--leaf), #37772d);
+      color: #ffffff;
+    }
+
+    .cover-amber {
+      background: linear-gradient(135deg, var(--amber), #c47019);
+      color: #ffffff;
+    }
+
+    .cover-cream {
+      background: linear-gradient(135deg, var(--cream), #e2dc93);
+      color: var(--forest);
+    }
+
+    .card-tag {
+      align-self: flex-start;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      letter-spacing: 0.3px;
+    }
+
+    .cover-cream .card-tag {
+      background: rgba(24, 96, 73, 0.12);
+      color: var(--forest);
+    }
+
+    .cover-title {
+      font-family: 'Fraunces', serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      flex: 1;
+    }
+
+    .card-features {
+      list-style: none;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .card-features li {
+      font-size: 12px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .check-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--leaf-soft);
+      color: var(--leaf);
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-footer {
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .price-block span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .price-block strong {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--forest);
+    }
+
+    .card-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-detail {
+      background: var(--cream-light);
+      border: 1px solid var(--border);
+      color: var(--forest);
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-buy {
+      background: var(--leaf);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s;
+    }
+
+    .btn-buy:hover {
+      background: var(--forest);
+    }
+
+    .btn-buy.amber {
+      background: var(--amber);
+    }
+
+    .btn-buy.amber:hover {
+      background: var(--amber-dark);
+    }
+
+    /* INFO STEPS BANNER */
+    .how-box {
+      margin-top: 34px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .how-box h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 18px;
+      color: var(--forest);
+      margin-bottom: 14px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .step-item {
+      background: var(--cream-light);
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid rgba(236, 232, 175, 0.9);
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--amber);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .step-item strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--forest);
+      margin-bottom: 3px;
+    }
+
+    .step-item p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* MODAL DETAIL PRODUK */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 69, 52, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 90;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      animation: popUp 0.2s ease;
+    }
+
+    @keyframes popUp {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    footer {
+      background: var(--forest);
+      color: rgba(255, 255, 255, 0.8);
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 12px;
+    }
+
+    footer strong {
+      color: var(--cream);
+    }
+
+    /* RESPONSIVE MOBILE */
+    @media (max-width: 860px) {
+      .hero {
+        padding: 28px 16px 32px;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .hero h1 {
+        font-size: 25px;
+      }
+
+      .hero p {
+        font-size: 13.5px;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .search-box {
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-logo">K</div>
+        <div class="brand-text">
+          <strong>Kunisa Digital</strong>
+          <span>Katalog Simulasi & Aset Digital</span>
+        </div>
+      </a>
+      <a href="https://kunisadev.github.io/SimulasiCPNS26/" target="_blank" rel="noopener" class="nav-portal-btn">
+        Masuk Portal Ujian →
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-pill">✦ Akses Instan Otomatis Setelah Pembayaran</div>
+        <h1>Persiapkan Diri Lebih Matang dengan <span>Produk Digital Pilihan</span></h1>
+        <p>
+          Simulasi CAT SKD CPNS 2026 berstandar BKN (110 soal TWK, TIU, TKP) lengkap dengan kunci, pembahasan, serta peringkat nasional otomatis.
+        </p>
+        <div class="hero-actions">
+          <a href="#katalog" class="btn-amber">Lihat Semua Paket ↓</a>
+          <a href="https://kunisadev.github.io/SimulasiCPNS26/" target="_blank" rel="noopener" class="btn-cream-outline">
+            Sudah Punya Token? Mulai Tes
+          </a>
+        </div>
+      </div>
+
+      <!-- KARTU UNGGULAN BUNDLING -->
+      <div class="hero-highlight">
+        <span class="hh-badge">Paling Hemat • Diskon 20%</span>
+        <h3>Bundling 5 Paket Lengkap SKD CPNS 2026</h3>
+        <p>Dapatkan 1 token khusus dengan kuota 5x ujian untuk mengakses Paket 1 sampai Paket 5 sekaligus.</p>
+        <div class="hh-price-row">
+          <strong>Rp20.000</strong>
+          <del>Rp25.000</del>
+        </div>
+        <a href="https://kunisa.myr.id/pl/LINK_BUNDLING_5_PAKET" target="_blank" rel="noopener" class="btn-amber" style="width: 100%; justify-content: center;">
+          Ambil Paket Bundling →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATALOG UTAMA -->
+  <main id="katalog">
+    <div class="toolbar">
+      <div class="category-pills" id="category-pills">
+        <button type="button" class="cat-btn active" data-cat="ALL">Semua Produk</button>
+        <button type="button" class="cat-btn" data-cat="BUNDLING">Paket Bundling</button>
+        <button type="button" class="cat-btn" data-cat="SATUAN">Tryout Satuan (Rp5.000)</button>
+        <button type="button" class="cat-btn" data-cat="TEMPLATE">Template & E-Book</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Cari paket soal atau produk..." />
+      </div>
+    </div>
+
+    <div class="product-grid" id="product-grid"></div>
+
+    <!-- CARA PEMBELIAN -->
+    <section class="how-box">
+      <h3>Cara Pembelian & Aktivasi Otomatis</h3>
+      <div class="steps-grid">
+        <div class="step-item">
+          <span class="step-num">1</span>
+          <strong>Pilih Produk & Checkout</strong>
+          <p>Klik tombol Beli pada produk pilihan Anda, lalu selesaikan pembayaran via QRIS / E-Wallet / Transfer.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-num">2</span>
+          <strong>Terima Token Otomatis</strong>
+          <p>Sistem langsung menerbitkan Kode Token unik di layar sukses dan mengirimkannya ke email Anda.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-num">3</span>
+          <strong>Buka Portal & Mulai</strong>
+          <p>Masukkan Kode Token pada portal ujian untuk memuat soal, skor otomatis, dan papan peringkat.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DETAIL PRODUK -->
+  <div class="modal-backdrop" id="detail-modal">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: start; gap: 10px; margin-bottom: 10px;">
+        <span id="modal-tag" style="background: var(--leaf-soft); color: var(--forest); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;">-</span>
+        <button type="button" id="modal-close" style="background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-muted);">✕</button>
+      </div>
+      <h3 id="modal-title" style="font-family: 'Fraunces', serif; font-size: 20px; color: var(--forest); margin-bottom: 8px;">-</h3>
+      <p id="modal-desc" style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 14px;">-</p>
+      <ul id="modal-features" class="card-features" style="margin-bottom: 18px;"></ul>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border);">
+        <div>
+          <span style="font-size: 11px; color: var(--text-muted); display: block;">Harga Akses</span>
+          <strong id="modal-price" style="font-size: 20px; color: var(--forest);">-</strong>
+        </div>
+        <a id="modal-buy-btn" href="#" target="_blank" rel="noopener" class="btn-amber">Lanjut Bayar →</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>Kunisa Digital</strong> • Sistem Pengiriman Token & Produk Digital Otomatis
+  </footer>
+
+  <script>
+    // DAFTAR PRODUK DIGITAL ANDA (Ganti checkoutUrl dengan link Mayar masing-masing produk)
+    const PRODUCTS = [
+      {
+        id: "bundling-5",
+        category: "BUNDLING",
+        tag: "BEST VALUE • HEMAT RP5.000",
+        coverStyle: "cover-amber",
+        title: "Bundling 5 Paket CAT SKD CPNS 2026",
+        price: "Rp20.000",
+        isHighlight: true,
+        desc: "Akses penuh 550 soal HOTS terbaru (Paket 1 s.d. Paket 5) dengan 1 kode token khusus kuota 5x ujian.",
+        features: [
+          "Berlaku untuk Paket 1, 2, 3, 4, dan 5",
+          "550 Soal Standar BKN (TWK, TIU, TKP)",
+          "Kunci jawaban & pembahasan lengkap",
+          "Peringkat nasional otomatis per paket"
+        ],
+        checkoutUrl: "https://kunisa.myr.id/pl/LINK_BUNDLING_5_PAKET"
+      },
+      {
+        id: "paket-1",
+        category: "SATUAN",
+        tag: "PAKET 1 • 110 SOAL",
+        coverStyle: "cover-forest",
+        title: "Simulasi CAT SKD CPNS — Paket 1",
+        price: "Rp5.000",
+        isHighlight: false,
+        desc: "Latihan pemanasan terukur dengan komposisi 30 TWK, 35 TIU (termasuk figural), dan 45 TKP.",
+        features: [
+          "1x Token Akses Sekali Ujian (100 Menit)",
+          "Rapor kelulusan Passing Grade otomatis",
+          "Pembahasan detail setiap nomor soal"
+        ],
+        checkoutUrl: "https://kunisa.myr.id/pl/simulasi-cat-skd-cpns-2026-paket-1-110-soal-standar-bkn-pembahasan-lengkap"
+      },
+      {
+        id: "paket-2",
+        category: "SATUAN",
+        tag: "PAKET 2 • 110 SOAL",
+        coverStyle: "cover-leaf",
+        title: "Simulasi CAT SKD CPNS — Paket 2",
+        price: "Rp5.000",
+        isHighlight: false,
+        desc: "Fokus pada variasi soal penalaran analitis, deret angka bertingkat, dan studi kasus pelayanan publik.",
+        features: [
+          "1x Token Akses Sekali Ujian (100 Menit)",
+          "Klasemen Top 10 peserta Paket 2",
+          "Bisa dikerjakan lewat HP maupun laptop"
+        ],
+        checkoutUrl: "https://kunisa.myr.id/pl/LINK_PAKET_2_ANDA"
+      },
+      {
+        id: "paket-3",
+        category: "SATUAN",
+        tag: "PAKET 3 • 110 SOAL",
+        coverStyle: "cover-forest",
+        title: "Simulasi CAT SKD CPNS — Paket 3",
+        price: "Rp5.000",
+        isHighlight: false,
+        desc: "Pendalaman pilar negara, bela negara, silogisme majemuk, dan jejaring kerja ASN modern.",
+        features: [
+          "1x Token Akses Sekali Ujian (100 Menit)",
+          "Penyimpanan jawaban otomatis saat tes",
+          "Pembahasan lengkap setelah kirim jawaban"
+        ],
+        checkoutUrl: "https://kunisa.myr.id/pl/LINK_PAKET_3_ANDA"
+      },
+      {
+        id: "paket-4",
+        category: "SATUAN",
+        tag: "PAKET 4 • 110 SOAL",
+        coverStyle: "cover-leaf",
+        title: "Simulasi CAT SKD CPNS — Paket 4",
+        price: "Rp5.000",
+        isHighlight: false,
+        desc: "Simulasi tingkat menengah-lanjut dengan soal figural rotasi, perbandingan kuantitatif, dan anti-radikalisme.",
+        features: [
+          "1x Token Akses Sekali Ujian (100 Menit)",
+          "Filter review khusus soal salah/belum maks.",
+          "Token dikirim otomatis via email & layar"
+        ],
+        checkoutUrl: "https://kunisa.myr.id/pl/LINK_PAKET_4_ANDA"
+      },
+      {
+        id: "paket-5",
+        category: "SATUAN",
+        tag: "PAKET 5 • TRYOUT AKBAR",
+        coverStyle: "cover-cream",
+        title: "Simulasi CAT SKD CPNS — Paket 5",
+        price: "Rp5.000",
+        isHighlight: false,
+        desc: "Paket evaluasi akhir untuk mengukur kesiapan skor total sebelum hari pelaksanaan tes sesungguhnya.",
+        features: [
+          "1x Token Akses Sekali Ujian (100 Menit)",
+          "Simulasi waktu real-time 100 menit",
+          "Rapor & peringkat akhir otomatis"
+        ],
+        checkoutUrl: "https://kunisa.myr.id/pl/LINK_PAKET_5_ANDA"
+      }
+    ];
+
+    let activeCategory = "ALL";
+    let searchKeyword = "";
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      grid.innerHTML = "";
+
+      const filtered = PRODUCTS.filter((p) => {
+        const matchCat = activeCategory === "ALL" || p.category === activeCategory;
+        const q = searchKeyword.toLowerCase();
+        const matchSearch = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 36px; color: var(--text-muted);">Produk tidak ditemukan untuk kata kunci tersebut.</div>`;
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div class="card-cover ${item.coverStyle}">
+            <span class="card-tag">${item.tag}</span>
+            <h3 class="cover-title">${item.title}</h3>
+          </div>
+          <div class="card-body">
+            <p class="card-desc">${item.desc}</p>
+            <ul class="card-features">
+              ${item.features.map((f) => `<li><span class="check-dot">✓</span><span>${f}</span></li>`).join("")}
+            </ul>
+            <div class="card-footer">
+              <div class="price-block">
+                <span>Harga</span>
+                <strong>${item.price}</strong>
+              </div>
+              <div class="card-btns">
+                <button type="button" class="btn-detail" data-id="${item.id}">Detail</button>
+                <a href="${item.checkoutUrl}" target="_blank" rel="noopener" class="btn-buy ${item.isHighlight ? "amber" : ""}">
+                  Beli →
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.querySelectorAll(".btn-detail").forEach((btn) => {
+        btn.addEventListener("click", () => openProductModal(btn.dataset.id));
+      });
+    }
+
+    function openProductModal(id) {
+      const item = PRODUCTS.find((p) => p.id === id);
+      if (!item) return;
+
+      document.getElementById("modal-tag").textContent = item.tag;
+      document.getElementById("modal-title").textContent = item.title;
+      document.getElementById("modal-desc").textContent = item.desc;
+      document.getElementById("modal-price").textContent = item.price;
+      document.getElementById("modal-buy-btn").href = item.checkoutUrl;
+      document.getElementById("modal-features").innerHTML = item.features
+        .map((f) => `<li><span class="check-dot">✓</span><span>${f}</span></li>`)
+        .join("");
+
+      document.getElementById("detail-modal").classList.add("open");
+    }
+
+    document.getElementById("modal-close").addEventListener("click", () => {
+      document.getElementById("detail-modal").classList.remove("open");
+    });
+
+    document.getElementById("detail-modal").addEventListener("click", (e) => {
+      if (e.target.id === "detail-modal") {
+        document.getElementById("detail-modal").classList.remove("open");
+      }
+    });
+
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchKeyword = e.target.value;
+      renderProducts();
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
