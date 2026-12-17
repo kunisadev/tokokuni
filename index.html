@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>tokokuni — Taman Produk Digital Terkurasi</title>
+  <meta name="description" content="Temukan produk digital siap pakai: template, aplikasi web, modul belajar, dan file Google Drive — tersedia akses gratis dan berbayar via Mayar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <div class="announcement-bar" id="announcementBar">
+    Selamat datang di <strong>tokokuni</strong> — Akses produk digital instan via Google Drive &amp; Web App dengan kode unik aman.
+  </div>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        </span>
+        <span>tokokuni</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="index.html" class="active">Katalog</a>
+        <a href="#cara-kerja">Cara Akses</a>
+        <a href="sukses.html">Cek Kode Akses</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-secondary btn-sm btn-desktop" data-open-code-modal>
+          Punya Kode Akses?
+        </button>
+        <a href="#katalog" class="btn btn-primary btn-sm btn-desktop">Jelajahi Produk</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Buka Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Katalog Produk</a>
+    <a href="#cara-kerja">Cara Akses &amp; Pembayaran</a>
+    <a href="sukses.html">Cek / Masukkan Kode Akses</a>
+  </div>
+
+  <main>
+    <!-- Hero Garden -->
+    <section class="hero">
+      <div class="garden-petals-layer" id="gardenPetalsLayer" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-card">
+          <!-- Ranting daun & bunga kecil sudut kiri atas (bergoyang lembut) -->
+          <svg class="hero-sprig hero-sprig-tl" viewBox="0 0 180 150" fill="none" aria-hidden="true">
+            <path d="M-8 10 C35 32, 72 62, 118 86" stroke="#847469" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+            <path d="M36 33 C24 14, 42 4, 58 20 C52 34, 44 37, 36 33 Z" fill="#C9DACD"/>
+            <path d="M62 50 C52 68, 72 78, 84 62 C76 50, 68 47, 62 50 Z" fill="#B6CEBC"/>
+            <path d="M90 69 C88 48, 108 42, 116 60 C106 70, 96 72, 90 69 Z" fill="#D4E1D7"/>
+            <!-- Bunga kecil lavender -->
+            <g transform="translate(120,86)">
+              <circle cx="0" cy="-6" r="4" fill="#D5C8E0"/>
+              <circle cx="5.7" cy="-1.8" r="4" fill="#D5C8E0"/>
+              <circle cx="3.5" cy="4.8" r="4" fill="#D5C8E0"/>
+              <circle cx="-3.5" cy="4.8" r="4" fill="#D5C8E0"/>
+              <circle cx="-5.7" cy="-1.8" r="4" fill="#D5C8E0"/>
+              <circle cx="0" cy="0" r="2.6" fill="#CF8A6B"/>
+            </g>
+            <!-- Kuncup aprikot kecil -->
+            <circle cx="24" cy="46" r="3.5" fill="#E8B9A1" opacity="0.85"/>
+          </svg>
+
+          <!-- Ranting sudut kanan bawah -->
+          <svg class="hero-sprig hero-sprig-br" viewBox="0 0 190 150" fill="none" aria-hidden="true">
+            <path d="M196 142 C152 118, 115 92, 68 68" stroke="#847469" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+            <path d="M148 114 C162 94, 144 82, 128 98 C134 112, 142 116, 148 114 Z" fill="#C9DACD"/>
+            <path d="M116 94 C124 114, 102 122, 92 104 C102 92, 110 91, 116 94 Z" fill="#B6CEBC"/>
+            <!-- Bunga kecil aprikot -->
+            <g transform="translate(66,68)">
+              <circle cx="0" cy="-5.5" r="3.8" fill="#EBC2AC"/>
+              <circle cx="5.2" cy="-1.7" r="3.8" fill="#EBC2AC"/>
+              <circle cx="3.2" cy="4.5" r="3.8" fill="#EBC2AC"/>
+              <circle cx="-3.2" cy="4.5" r="3.8" fill="#EBC2AC"/>
+              <circle cx="-5.2" cy="-1.7" r="3.8" fill="#EBC2AC"/>
+              <circle cx="0" cy="0" r="2.4" fill="#7E6B8F"/>
+            </g>
+          </svg>
+
+          <div class="hero-content">
+            <div class="hero-eyebrow anim-stagger anim-delay-1">
+              <span class="eyebrow-flower" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="6.5" r="3.5" fill="#8D7B9E"/>
+                  <circle cx="17.2" cy="10.3" r="3.5" fill="#8D7B9E"/>
+                  <circle cx="15.2" cy="16.5" r="3.5" fill="#8D7B9E"/>
+                  <circle cx="8.8" cy="16.5" r="3.5" fill="#8D7B9E"/>
+                  <circle cx="6.8" cy="10.3" r="3.5" fill="#8D7B9E"/>
+                  <circle cx="12" cy="12" r="2.6" fill="#CF8A6B"/>
+                </svg>
+              </span>
+              Koleksi Digital Siap Pakai
+            </div>
+
+            <h1 class="hero-title anim-stagger anim-delay-2">
+              Tumbuhkan produktivitas &amp; belajar lebih <span>tenang</span>.
+            </h1>
+            <p class="hero-desc anim-stagger anim-delay-3">
+              Kumpulan template, modul pembelajaran, dan aplikasi web pilihan di <strong>tokokuni</strong>. Tersedia produk gratis dengan kode otomatis maupun produk premium dengan pembayaran mudah lewat Mayar.
+            </p>
+            <div class="hero-cta anim-stagger anim-delay-4">
+              <a href="#katalog" class="btn btn-primary btn-lg">Lihat Katalog</a>
+              <button type="button" class="btn btn-secondary btn-lg" data-open-code-modal>
+                Masukkan Kode Unik
+              </button>
+            </div>
+            <div class="hero-trust-row anim-stagger anim-delay-5">
+              <span class="hero-trust-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                Akses Instan 24/7
+              </span>
+              <span class="hero-trust-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                Google Drive &amp; GitHub
+              </span>
+              <span class="hero-trust-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                QRIS, GoPay, DANA via Mayar
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-panel anim-stagger anim-delay-3">
+            <h3>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F7D8C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+              Alur Akses Cepat &amp; Aman
+            </h3>
+            <ul class="hero-steps">
+              <li>
+                <span class="step-num">1</span>
+                <div><strong>Pilih Produk Digital</strong><br>Cek detail fitur dan jenis akses (Google Drive atau Web GitHub).</div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div><strong>Dapatkan Kode Unik</strong><br>Produk gratis langsung generate kode otomatis; produk berbayar aktif otomatis setelah bayar via Mayar.</div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div><strong>Buka atau Unduh Instan</strong><br>Verifikasi kode unik Anda untuk membuka file Google Drive atau aplikasi web kapan saja.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Katalog -->
+    <section class="section" id="katalog">
+      <div class="container">
+        <div class="demo-banner" id="demoBanner">
+          <div>
+            <strong>Mode Pratinjau Aktif:</strong> Database Google Sheet Anda masih kosong atau Apps Script belum diperbarui. Jalankan fungsi <code>setupDatabaseTokokuni</code> di Google Apps Script untuk menampilkan produk asli Anda.
+          </div>
+        </div>
+
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
+              Etalase Pilihan
+            </div>
+            <h2 class="section-title">Katalog Produk Digital</h2>
+            <p class="section-subtitle" id="productCount">Memuat koleksi produk...</p>
+          </div>
+        </div>
+
+        <div class="catalog-toolbar reveal">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="searchInput" class="search-input" placeholder="Cari template, modul, aplikasi...">
+          </div>
+
+          <div class="filter-group">
+            <button type="button" class="filter-pill active" data-price-filter="ALL">Semua</button>
+            <button type="button" class="filter-pill" data-price-filter="GRATIS">Gratis</button>
+            <button type="button" class="filter-pill" data-price-filter="BERBAYAR">Berbayar</button>
+            <select id="categorySelect" class="category-select" aria-label="Filter Kategori">
+              <option value="ALL">Semua Kategori</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <div class="product-card" style="padding:18px;">
+            <div class="skeleton" style="height:170px; margin-bottom:14px;"></div>
+            <div class="skeleton" style="height:20px; width:70%; margin-bottom:10px;"></div>
+            <div class="skeleton" style="height:14px; width:100%; margin-bottom:6px;"></div>
+            <div class="skeleton" style="height:14px; width:85%;"></div>
+          </div>
+          <div class="product-card" style="padding:18px;">
+            <div class="skeleton" style="height:170px; margin-bottom:14px;"></div>
+            <div class="skeleton" style="height:20px; width:65%; margin-bottom:10px;"></div>
+            <div class="skeleton" style="height:14px; width:100%; margin-bottom:6px;"></div>
+            <div class="skeleton" style="height:14px; width:80%;"></div>
+          </div>
+          <div class="product-card" style="padding:18px;">
+            <div class="skeleton" style="height:170px; margin-bottom:14px;"></div>
+            <div class="skeleton" style="height:20px; width:75%; margin-bottom:10px;"></div>
+            <div class="skeleton" style="height:14px; width:100%; margin-bottom:6px;"></div>
+            <div class="skeleton" style="height:14px; width:70%;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cara Kerja -->
+    <section class="section" id="cara-kerja" style="padding-top:8px;">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="3.4"/><circle cx="17" cy="11" r="3.4"/><circle cx="15" cy="17" r="3.4"/><circle cx="9" cy="17" r="3.4"/><circle cx="7" cy="11" r="3.4"/></svg>
+              Nyaman &amp; Terjaga
+            </div>
+            <h2 class="section-title">Mengapa Belanja di tokokuni?</h2>
+            <p class="section-subtitle">Suasana belanja yang teduh, rapi, dan ramah di semua ukuran layar.</p>
+          </div>
+        </div>
+        <div class="info-grid">
+          <div class="info-card reveal">
+            <div class="info-icon info-icon-sage">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Kode Akses Unik Terproteksi</h3>
+            <p>Tautan file Google Drive dan aplikasi GitHub dilindungi oleh sistem verifikasi kode unik sehingga akses tetap aman dan tertib.</p>
+          </div>
+          <div class="info-card reveal" style="transition-delay:0.08s;">
+            <div class="info-icon info-icon-apricot">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            </div>
+            <h3>Pembayaran Fleksibel via Mayar</h3>
+            <p>Mendukung QRIS, GoPay, DANA, OVO, hingga Virtual Account Bank. Begitu pembayaran selesai, kode akses langsung aktif.</p>
+          </div>
+          <div class="info-card reveal" style="transition-delay:0.16s;">
+            <div class="info-icon info-icon-lavender">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <h3>Nyaman di PC, Tablet &amp; HP</h3>
+            <p>Antarmuka teduh, ringan, dan bebas gangguan. Bantuan pemilik toko selalu tersedia lewat tombol chat minimalis di pojok layar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">tokokuni</div>
+          <div style="font-size:0.85rem; margin-top:4px;">Taman Produk Digital Terkurasi — Gratis &amp; Premium</div>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Katalog</a>
+          <a href="#cara-kerja">Cara Akses</a>
+          <a href="sukses.html">Verifikasi Kode</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 tokokuni. Seluruh hak cipta dilindungi.</span>
+        <span>Didukung Google Sheets &amp; Mayar Payment</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Cek Kode Cepat -->
+  <div class="modal-backdrop" id="quickCodeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeQuickCodeModal" aria-label="Tutup">&times;</button>
+      <h3 id="modalTitle" style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--bark-900); margin-bottom:6px;">
+        Buka Produk dengan Kode
+      </h3>
+      <p style="font-size:0.9rem; color:var(--bark-500); margin-bottom:18px;">
+        Sudah mendapatkan kode akses unik dari klaim gratis atau pembayaran Mayar? Masukkan di bawah ini.
+      </p>
+      <form id="quickCodeForm">
+        <div class="form-group">
+          <label class="form-label" for="quickCodeInput">Kode Akses Unik</label>
+          <input class="form-input code-input" id="quickCodeInput" type="text" placeholder="KUNI-PRO-XXXXXX" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Lanjut Buka Akses</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
