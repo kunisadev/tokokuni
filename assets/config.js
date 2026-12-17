@@ -15,7 +15,7 @@ window.TOKOKUNI_CONFIG = {
 
   // Nomor WhatsApp Pemilik Toko (Format internasional tanpa +, misal: 6281234567890)
   // Catatan: Nilai ini juga dapat ditimpa otomatis dari tab "Pengaturan" di Google Sheets.
-  whatsappNumber: "6281234567890",
+  whatsappNumber: "6281337103564",
   ownerName: "Admin tokokuni",
   operatingHours: "Senin – Sabtu, 08.00 – 21.00 WIT",
 
