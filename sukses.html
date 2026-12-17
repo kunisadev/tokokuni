@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akses Produk &amp; Kode Unik — tokokuni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">k</span>
+        <span>tokokuni</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="index.html">Katalog</a>
+        <a href="index.html#cara-kerja">Cara Akses</a>
+        <a href="sukses.html" class="active">Cek Kode Akses</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm btn-desktop">Kembali ke Katalog</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Buka Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Katalog Produk</a>
+    <a href="sukses.html">Cek Kode Akses</a>
+  </div>
+
+  <main class="container">
+    <div class="success-wrap" id="successRoot">
+      <div class="success-card">
+        <div class="success-icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+
+        <div style="text-align:center; margin-bottom:24px;">
+          <h1 id="successStatusBanner" style="font-family:var(--font-serif); font-size:clamp(1.55rem, 3vw, 2.1rem); color:var(--text-main); margin-bottom:6px;">
+            Portal Akses Produk Digital
+          </h1>
+          <p style="font-size:0.94rem; color:var(--text-muted);">
+            Verifikasi kode unik Anda di sini untuk membuka tautan Google Drive atau aplikasi web GitHub.
+          </p>
+        </div>
+
+        <!-- Area Hasil Verifikasi / Tombol Download -->
+        <div id="accessResultArea" style="margin-bottom:24px;"></div>
+
+        <!-- Panel Khusus Pasca Pembayaran Mayar -->
+        <div id="mayarLookupBox" style="display:none; background:var(--emerald-50); border:1px solid var(--border-mid); border-radius:16px; padding:20px; margin-bottom:24px;">
+          <h3 style="font-size:1.02rem; color:var(--emerald-900); margin-bottom:6px;">
+            Baru Selesai Bayar di Mayar?
+          </h3>
+          <p style="font-size:0.88rem; color:var(--text-body); margin-bottom:14px;">
+            Kode akses juga dikirim otomatis ke email Anda. Atau masukkan email yang digunakan saat checkout Mayar untuk langsung menampilkan kode di sini:
+          </p>
+          <form id="emailClaimForm">
+            <div class="form-group">
+              <input class="form-input" id="mayarEmailInput" type="email" placeholder="Masukkan email pembayaran Mayar..." required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="btnClaimEmail">
+              Cek Kode dari Pembayaran Mayar
+            </button>
+          </form>
+          <div id="emailClaimAlert" class="alert"></div>
+        </div>
+
+        <!-- Form Verifikasi Kode Manual -->
+        <div style="border-top:1px solid var(--border-soft); padding-top:22px;">
+          <form id="verifyCodeForm">
+            <div class="form-group">
+              <label class="form-label" for="verifyCodeInput">Masukkan Kode Akses Unik</label>
+              <input class="form-input code-input" id="verifyCodeInput" type="text" placeholder="Contoh: KUNI-FREE-8A2F9C" required>
+            </div>
+            <button type="submit" class="btn btn-secondary btn-block">
+              Verifikasi Kode &amp; Tampilkan Link Produk
+            </button>
+          </form>
+        </div>
+
+        <div style="text-align:center; margin-top:22px; font-size:0.86rem; color:var(--text-muted);">
+          Belum menerima kode atau butuh bantuan? Gunakan tombol <strong>Tanya Admin</strong> di pojok kanan bawah.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">tokokuni</div>
+        <div class="footer-links">
+          <a href="index.html">Kembali ke Katalog</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 tokokuni.</span>
+        <span>Portal Verifikasi Kode Unik</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
