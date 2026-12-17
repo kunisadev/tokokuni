@@ -1,0 +1,1697 @@
+/* ==========================================================================
+   TOKOKUNI DESIGN SYSTEM v3 — "Serene Botanical Garden"
+   Palet Teduh: Muted Sage Green, Dusty Apricot Orange, Soft Lavender, Warm Cocoa Bark
+   Tipografi Cute & Classy: Quicksand (Display/UI) + Nunito (Body)
+   Animasi Taman Halus: Daun bergoyang angin, kelopak bunga melayang lembut
+   ========================================================================== */
+
+:root {
+  /* Hijau Daun Teduh (Muted Sage & Moss) */
+  --moss-900:     #2D4235;   /* Deep Garden Moss (Footer / Panel Gelap) */
+  --moss-800:     #3E5C48;   /* Primary Brand Button */
+  --moss-700:     #4E7059;   /* Interactive Hover */
+  --moss-500:     #73967E;   /* Soft Leaf Accent */
+  --moss-100:     #E8F0EA;   /* Mist Leaf Surface */
+  --moss-50:      #F3F7F4;   /* Ultra-Soft Sage */
+
+  /* Oranye Teduh (Dusty Apricot / Terracotta) */
+  --apricot-600:  #B86B4B;   /* Terracotta Accent */
+  --apricot-500:  #CF8A6B;   /* Soft Blossom Orange */
+  --apricot-100:  #F9EAE1;   /* Peach Cream Surface */
+  --apricot-50:   #FDF6F1;
+
+  /* Ungu Teduh (Dusty Lavender / Heather) */
+  --lavender-700: #6B5B7B;   /* Muted Plum */
+  --lavender-500: #8D7B9E;   /* Soft Lavender Petal */
+  --lavender-100: #F1ECF6;   /* Lavender Mist */
+  --lavender-50:  #F8F5FB;
+
+  /* Coklat Hangat (Warm Bark & Linen Cream) */
+  --bark-900:     #3B2F28;   /* Espresso Bark (Main Headings) */
+  --bark-700:     #5A4A40;   /* Warm Umber (Body Text) */
+  --bark-500:     #847469;   /* Soft Taupe (Muted Text) */
+  --bark-200:     #DFD5C8;   /* Warm Linen Border */
+  --bark-100:     #EDE5DA;   /* Soft Sand Border */
+
+  /* Permukaan Kanvas */
+  --bg-canvas:    #FAF6F0;   /* Warm Oat Cream (Sangat teduh di mata) */
+  --bg-surface:   #FFFDF9;   /* Soft Paper White */
+  --bg-subtle:    #F3ECE2;   /* Warm Sand Tint */
+
+  /* Semantik */
+  --free-bg:      #E6F2E8;
+  --free-text:    #2F593B;
+  --free-border:  #C6DEC9;
+  --paid-bg:      #F9EAE1;
+  --paid-text:    #964F32;
+  --paid-border:  #EED2C2;
+  --danger-bg:    #FAE6E6;
+  --danger-text:  #8F3232;
+
+  /* Bayangan Lembut bernuansa Coklat Hangat */
+  --shadow-xs:    0 2px 6px rgba(59, 47, 40, 0.04);
+  --shadow-sm:    0 6px 18px rgba(59, 47, 40, 0.06);
+  --shadow-md:    0 14px 30px rgba(59, 47, 40, 0.09);
+  --shadow-lg:    0 22px 44px rgba(45, 66, 53, 0.14);
+
+  /* Radius Lebih Lembut & Organik */
+  --radius-sm:    12px;
+  --radius-md:    20px;
+  --radius-lg:    28px;
+  --radius-pill:  999px;
+
+  /* Tipografi Cute tapi Tetap Rapi & Classy */
+  --font-display: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body:    'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout */
+  --max-width:    1160px;
+  --nav-height:   74px;
+  --ease-soft:    cubic-bezier(0.22, 1, 0.36, 1);
+  --transition:   0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(232, 240, 234, 0.65) 0%, transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(241, 236, 246, 0.6) 0%, transparent 38%),
+    radial-gradient(circle at 82% 85%, rgba(249, 234, 225, 0.55) 0%, transparent 40%);
+  color: var(--bark-700);
+  line-height: 1.68;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .brand, .btn, .nav-links a, .filter-pill, .badge {
+  font-family: var(--font-display);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- Scroll Progress Bar (Nuansa Taman: Sage -> Apricot -> Lavender) ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--moss-700), var(--apricot-500), var(--lavender-500));
+  z-index: 200;
+  transition: width 0.08s linear;
+}
+
+/* ---------- Announcement Bar ---------- */
+.announcement-bar {
+  background: var(--moss-900);
+  color: #E7EFE9;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-align: center;
+  padding: 9px 16px;
+  letter-spacing: 0.01em;
+}
+.announcement-bar strong {
+  color: #F7D8C4;
+  font-weight: 700;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  height: var(--nav-height);
+  background: rgba(250, 246, 240, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--bark-100);
+  transition: box-shadow var(--transition), background var(--transition);
+}
+
+.navbar.scrolled {
+  background: rgba(255, 253, 249, 0.94);
+  box-shadow: 0 6px 22px rgba(59, 47, 40, 0.06);
+}
+
+.navbar-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.32rem;
+  color: var(--bark-900);
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 14px 6px 14px 14px; /* Bentuk mirip daun lembut */
+  background: linear-gradient(135deg, var(--moss-800), var(--moss-500));
+  color: #FFFDF9;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 5px 14px rgba(62, 92, 72, 0.24);
+  transition: transform 0.35s var(--ease-soft);
+}
+
+.brand:hover .brand-mark {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  position: relative;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--bark-700);
+  padding: 4px 0;
+  transition: color var(--transition);
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2.5px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--moss-700), var(--apricot-500));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s var(--ease-soft);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--moss-800);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  transform: scaleX(1);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--bark-200);
+  background: var(--bg-surface);
+  color: var(--moss-800);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mobile-menu {
+  display: none;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--bark-100);
+  padding: 14px 20px 18px;
+  animation: fadeSlideDown 0.25s var(--ease-soft);
+}
+
+.mobile-menu.open {
+  display: block;
+}
+
+.mobile-menu a {
+  display: block;
+  padding: 11px 4px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--bark-900);
+  border-bottom: 1px solid var(--bg-subtle);
+}
+
+.mobile-menu a:last-child {
+  border-bottom: none;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.92rem;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--moss-800);
+  color: #FFFDF9;
+  box-shadow: 0 6px 16px rgba(62, 92, 72, 0.22);
+}
+
+.btn-primary:hover {
+  background: var(--moss-700);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(62, 92, 72, 0.28);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--bark-900);
+  border-color: var(--bark-200);
+}
+
+.btn-secondary:hover {
+  background: var(--apricot-50);
+  border-color: var(--apricot-500);
+  color: var(--apricot-600);
+  transform: translateY(-1px);
+}
+
+.btn-soft {
+  background: var(--moss-100);
+  color: var(--moss-900);
+}
+
+.btn-soft:hover {
+  background: #D9E6DC;
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  min-height: 38px;
+  font-size: 0.85rem;
+}
+
+.btn-lg {
+  padding: 13px 26px;
+  min-height: 50px;
+  font-size: 0.96rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- Hero Section + Subtle Botanical Breeze Animations ---------- */
+.hero {
+  position: relative;
+  padding: 46px 0 38px;
+  overflow: hidden;
+}
+
+/* Kelopak & Daun Kecil Melayang Pelan (Hanya di area Hero, sangat tipis & tidak menghalangi) */
+.garden-petals-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.floating-botanical {
+  position: absolute;
+  opacity: 0;
+  animation: petalDrift var(--dur, 18s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.hero-card {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(145deg, #FFFDF9 0%, #F7F2EA 100%);
+  border: 1.5px solid var(--bark-100);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  gap: 38px;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Ranting Daun & Bunga Kecil Halus di Sudut Kartu Hero */
+.hero-sprig {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.78;
+}
+
+.hero-sprig-tl {
+  top: -10px;
+  left: -10px;
+  width: 150px;
+  transform-origin: top left;
+  animation: gentleBreeze 7s ease-in-out infinite;
+}
+
+.hero-sprig-br {
+  bottom: -14px;
+  right: -12px;
+  width: 165px;
+  transform-origin: bottom right;
+  animation: gentleBreeze 8.5s ease-in-out 1.2s infinite reverse;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 15px;
+  border-radius: var(--radius-pill);
+  background: var(--lavender-100);
+  border: 1px solid #E2D8EC;
+  color: var(--lavender-700);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.eyebrow-flower {
+  display: inline-flex;
+  animation: gentleSpin 16s linear infinite;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+  line-height: 1.22;
+  color: var(--bark-900);
+  letter-spacing: -0.015em;
+  margin-bottom: 16px;
+}
+
+.hero-title span {
+  color: var(--moss-800);
+  position: relative;
+  display: inline-block;
+}
+
+.hero-title span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 8px;
+  background: var(--apricot-100);
+  border-radius: 6px;
+  z-index: -1;
+}
+
+.hero-desc {
+  font-size: 1.02rem;
+  color: var(--bark-700);
+  max-width: 540px;
+  margin-bottom: 26px;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.hero-trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--bark-200);
+  font-size: 0.85rem;
+  color: var(--bark-500);
+  font-weight: 600;
+}
+
+.hero-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-trust-item svg {
+  color: var(--apricot-600);
+}
+
+/* Panel Kanan Hero (Deep Moss Garden Card) */
+.hero-panel {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(155deg, var(--moss-900) 0%, #3A4D40 100%);
+  color: #F4F7F4;
+  border-radius: 22px;
+  padding: 30px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.35s var(--ease-soft);
+}
+
+.hero-panel:hover {
+  transform: translateY(-4px);
+}
+
+.hero-panel::after {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(207, 138, 107, 0.22), transparent 70%);
+  bottom: -60px;
+  right: -50px;
+  pointer-events: none;
+}
+
+.hero-panel h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  color: #FFFDF9;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-steps li {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  color: #DCE6DE;
+  transition: transform var(--transition);
+}
+
+.hero-steps li:hover {
+  transform: translateX(4px);
+}
+
+.hero-steps li strong {
+  color: #FFFDF9;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(249, 234, 225, 0.16);
+  border: 1px solid rgba(249, 234, 225, 0.42);
+  color: #F7D8C4;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+/* ---------- Hero Staggered Entrance ---------- */
+.anim-stagger {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: bloomIn 0.7s var(--ease-soft) forwards;
+}
+.anim-delay-1 { animation-delay: 0.06s; }
+.anim-delay-2 { animation-delay: 0.14s; }
+.anim-delay-3 { animation-delay: 0.22s; }
+.anim-delay-4 { animation-delay: 0.30s; }
+.anim-delay-5 { animation-delay: 0.38s; }
+
+/* ---------- Scroll Reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s var(--ease-soft), transform 0.65s var(--ease-soft);
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Botanical Section Divider ---------- */
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--apricot-600);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+/* ---------- Demo Banner ---------- */
+.demo-banner {
+  background: var(--apricot-100);
+  border: 1px solid var(--paid-border);
+  color: var(--paid-text);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.demo-banner.visible {
+  display: flex;
+}
+
+/* ---------- Section & Filter Bar ---------- */
+.section {
+  padding: 32px 0 60px;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.55rem, 2.7vw, 2.1rem);
+  color: var(--bark-900);
+  line-height: 1.25;
+}
+
+.section-subtitle {
+  color: var(--bark-500);
+  font-size: 0.96rem;
+  margin-top: 4px;
+}
+
+.catalog-toolbar {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--bark-100);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-xs);
+}
+
+.search-box {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+.search-box svg {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--bark-500);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px 0 42px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--bark-100);
+  background: var(--bg-canvas);
+  color: var(--bark-900);
+  font-size: 0.93rem;
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--moss-500);
+  background: var(--bg-surface);
+  box-shadow: 0 0 0 3px rgba(115, 150, 126, 0.16);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.filter-pill {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--bark-100);
+  background: var(--bg-surface);
+  color: var(--bark-700);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.filter-pill:hover {
+  border-color: var(--moss-500);
+  color: var(--moss-800);
+  background: var(--moss-50);
+}
+
+.filter-pill.active {
+  background: var(--moss-800);
+  color: #FFFDF9;
+  border-color: var(--moss-800);
+  box-shadow: 0 4px 12px rgba(62, 92, 72, 0.2);
+}
+
+.category-select {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--bark-100);
+  background: var(--lavender-50);
+  color: var(--lavender-700);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------- Product Grid & Card ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.product-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--bark-100);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.32s var(--ease-soft), box-shadow 0.32s var(--ease-soft), border-color 0.32s var(--ease-soft);
+  box-shadow: var(--shadow-xs);
+  animation: cardSprout 0.5s var(--ease-soft) both;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--moss-500);
+}
+
+.product-thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, var(--moss-100) 0%, var(--apricot-50) 55%, var(--lavender-100) 100%);
+  overflow: hidden;
+}
+
+.product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-soft);
+}
+
+.product-card:hover .product-thumb img {
+  transform: scale(1.05);
+}
+
+.thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--moss-800);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 20px;
+  text-align: center;
+}
+
+.badge-row {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(8px);
+}
+
+.badge-free {
+  background: var(--free-bg);
+  color: var(--free-text);
+  border: 1px solid var(--free-border);
+}
+
+.badge-paid {
+  background: var(--paid-bg);
+  color: var(--paid-text);
+  border: 1px solid var(--paid-border);
+}
+
+.badge-source {
+  background: rgba(59, 47, 40, 0.8);
+  color: #FAF6F0;
+}
+
+.product-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--lavender-700);
+  margin-bottom: 6px;
+}
+
+.product-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--bark-900);
+  line-height: 1.38;
+  margin-bottom: 8px;
+}
+
+.product-title a:hover {
+  color: var(--moss-800);
+}
+
+.product-desc {
+  font-size: 0.91rem;
+  color: var(--bark-500);
+  margin-bottom: 18px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.product-footer {
+  padding-top: 14px;
+  border-top: 1px dashed var(--bark-100);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.price-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.price-strike {
+  font-size: 0.78rem;
+  color: var(--bark-500);
+  text-decoration: line-through;
+}
+
+.price-main {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--apricot-600);
+}
+
+.price-main.is-free {
+  color: var(--moss-800);
+}
+
+/* ---------- Skeleton Loading ---------- */
+.skeleton {
+  background: linear-gradient(90deg, #EFE8DD 25%, #FAF6F0 50%, #EFE8DD 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 10px;
+}
+
+/* ---------- Product Detail Page ---------- */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--bark-500);
+  margin: 24px 0 20px;
+}
+
+.breadcrumb a:hover {
+  color: var(--moss-800);
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 30px;
+  align-items: start;
+  padding-bottom: 64px;
+}
+
+.detail-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--bark-100);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-xs);
+  animation: bloomIn 0.55s var(--ease-soft) both;
+}
+
+.detail-cover {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, var(--moss-100), var(--apricot-50));
+  margin-bottom: 24px;
+}
+
+.detail-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  color: var(--bark-900);
+  line-height: 1.25;
+  margin: 12px 0 14px;
+}
+
+.detail-prose {
+  font-size: 0.98rem;
+  color: var(--bark-700);
+  white-space: pre-line;
+  margin-bottom: 24px;
+}
+
+.feature-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--moss-50);
+  border: 1px solid var(--moss-100);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 0.91rem;
+  color: var(--bark-900);
+}
+
+.feature-check {
+  color: var(--moss-800);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.sticky-box {
+  position: sticky;
+  top: calc(var(--nav-height) + 20px);
+}
+
+/* Tabs inside action card */
+.tab-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg-subtle);
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  margin: 18px 0;
+}
+
+.tab-btn {
+  padding: 9px 10px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--bark-500);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.tab-btn.active {
+  background: var(--bg-surface);
+  color: var(--moss-800);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Form Elements */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--bark-900);
+  margin-bottom: 6px;
+}
+
+.form-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 15px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--bark-200);
+  background: var(--bg-surface);
+  color: var(--bark-900);
+  font-size: 0.94rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--moss-700);
+  box-shadow: 0 0 0 3px rgba(78, 112, 89, 0.14);
+}
+
+.code-input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  font-size: 1.05rem;
+}
+
+.alert {
+  padding: 12px 15px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  margin-top: 12px;
+  display: none;
+}
+
+.alert.show {
+  display: block;
+  animation: bloomIn 0.3s var(--ease-soft);
+}
+
+.alert-success {
+  background: var(--free-bg);
+  color: var(--free-text);
+  border: 1px solid var(--free-border);
+}
+
+.alert-error {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border: 1px solid #ECC8C8;
+}
+
+.alert-info {
+  background: var(--lavender-50);
+  color: var(--lavender-700);
+  border: 1px solid var(--lavender-100);
+}
+
+.payment-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.pay-chip {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--bark-700);
+  background: var(--bg-subtle);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+}
+
+/* ---------- Success Page ---------- */
+.success-wrap {
+  max-width: 720px;
+  margin: 40px auto 72px;
+}
+
+.success-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--bark-100);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  box-shadow: var(--shadow-sm);
+  animation: bloomIn 0.55s var(--ease-soft);
+}
+
+.success-icon {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: var(--moss-100);
+  color: var(--moss-800);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  animation: scaleBounce 0.6s var(--ease-soft);
+}
+
+.code-ticket {
+  background: linear-gradient(135deg, var(--moss-900), #3F5447);
+  color: #FFFDF9;
+  border-radius: var(--radius-md);
+  padding: 22px;
+  text-align: center;
+  margin: 22px 0;
+}
+
+.code-ticket-label {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #F3D5C2;
+  margin-bottom: 8px;
+}
+
+.code-ticket-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(1.3rem, 3.5vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #FFFFFF;
+  word-break: break-all;
+}
+
+.access-vault {
+  background: var(--moss-50);
+  border: 1.5px dashed var(--moss-500);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* ---------- Info Strip (3 Warna Teduh Berbeda: Sage, Apricot, Lavender) ---------- */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.info-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--bark-100);
+  border-radius: var(--radius-md);
+  padding: 26px;
+  transition: transform 0.3s var(--ease-soft), box-shadow 0.3s var(--ease-soft), border-color 0.3s var(--ease-soft);
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--bark-200);
+}
+
+.info-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px 8px 16px 16px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  transition: transform var(--transition);
+}
+
+.info-icon-sage {
+  background: var(--moss-100);
+  color: var(--moss-800);
+}
+.info-icon-apricot {
+  background: var(--apricot-100);
+  color: var(--apricot-600);
+}
+.info-icon-lavender {
+  background: var(--lavender-100);
+  color: var(--lavender-700);
+}
+
+.info-card:hover .info-icon {
+  transform: scale(1.08) rotate(-5deg);
+}
+
+.info-card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--bark-900);
+  margin-bottom: 6px;
+}
+
+.info-card p {
+  font-size: 0.91rem;
+  color: var(--bark-500);
+}
+
+/* ---------- Footer (Deep Warm Moss & Bark) ---------- */
+.footer {
+  margin-top: auto;
+  background: var(--moss-900);
+  color: #D7E2DA;
+  padding: 40px 0 28px;
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 253, 249, 0.12);
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  color: #FFFDF9;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.footer-links a:hover {
+  color: #F7D8C4;
+}
+
+.footer-bottom {
+  padding-top: 20px;
+  font-size: 0.82rem;
+  color: #A8BBA9;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* ---------- Non-Intrusive Floating Chat Widget (Garden Edition) ---------- */
+.chat-widget {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.chat-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(255, 253, 249, 0.2);
+  background: linear-gradient(135deg, var(--moss-800), var(--moss-700));
+  color: #FFFDF9;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(45, 66, 53, 0.25);
+  transition: all var(--transition);
+}
+
+.chat-fab:hover {
+  transform: translateY(-2px);
+  background: var(--moss-900);
+}
+
+.chat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #F4C4A8;
+  box-shadow: 0 0 0 0 rgba(244, 196, 168, 0.65);
+  animation: pulseApricot 2.4s infinite;
+}
+
+.chat-drawer {
+  width: min(340px, calc(100vw - 32px));
+  background: var(--bg-surface);
+  border: 1.5px solid var(--bark-100);
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transform-origin: bottom right;
+  display: none;
+}
+
+.chat-drawer.open {
+  display: block;
+  animation: drawerPop 0.26s var(--ease-soft) forwards;
+}
+
+.chat-header {
+  background: linear-gradient(135deg, var(--moss-900), var(--moss-800));
+  color: #FFFDF9;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chat-header-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.chat-header-sub {
+  font-size: 0.76rem;
+  color: #DCE6DE;
+}
+
+.chat-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 253, 249, 0.16);
+  color: #FFFDF9;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.chat-body {
+  padding: 16px;
+  background: var(--bg-canvas);
+}
+
+.chat-bubble {
+  background: var(--bg-surface);
+  border: 1px solid var(--bark-100);
+  border-radius: 16px 16px 16px 4px;
+  padding: 11px 14px;
+  font-size: 0.87rem;
+  color: var(--bark-700);
+  margin-bottom: 12px;
+}
+
+.chat-quick-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.chat-quick-btn {
+  background: var(--lavender-50);
+  color: var(--lavender-700);
+  border: 1px solid var(--lavender-100);
+  border-radius: var(--radius-pill);
+  padding: 6px 11px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.chat-quick-btn:hover {
+  background: var(--lavender-100);
+  border-color: var(--lavender-500);
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-form input {
+  flex: 1;
+  height: 40px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--bark-200);
+  background: var(--bg-surface);
+  font-size: 0.86rem;
+}
+
+.chat-form button {
+  padding: 0 16px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--moss-800);
+  color: #FFFDF9;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+/* ---------- Modal ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 66, 53, 0.48);
+  backdrop-filter: blur(5px);
+  z-index: 150;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--bark-100);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  animation: scaleBounce 0.3s var(--ease-soft);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--bark-100);
+  background: var(--bg-canvas);
+  cursor: pointer;
+  color: var(--bark-900);
+}
+
+/* ---------- Garden Keyframes (Halus, Pelan, Teduh) ---------- */
+@keyframes bloomIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardSprout {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes scaleBounce {
+  0%   { opacity: 0; transform: scale(0.92); }
+  70%  { opacity: 1; transform: scale(1.015); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes drawerPop {
+  from { opacity: 0; transform: scale(0.93) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes gentleBreeze {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(3.2deg); }
+}
+
+@keyframes gentleSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes petalDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) rotate(0deg);
+  }
+  15% {
+    opacity: var(--max-op, 0.38);
+  }
+  50% {
+    transform: translate3d(var(--sway, 28px), 48%, 0) rotate(110deg);
+  }
+  85% {
+    opacity: var(--max-op, 0.34);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--sway, 28px) * -0.5), 108%, 0) rotate(220deg);
+  }
+}
+
+@keyframes pulseApricot {
+  0%   { box-shadow: 0 0 0 0 rgba(244, 196, 168, 0.65); }
+  70%  { box-shadow: 0 0 0 7px rgba(244, 196, 168, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(244, 196, 168, 0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal, .anim-stagger {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .garden-petals-layer {
+    display: none !important;
+  }
+}
+
+/* ---------- Responsive Breakpoints (Tablet & Mobile) ---------- */
+@media (max-width: 1024px) {
+  .hero-card {
+    grid-template-columns: 1fr;
+    padding: 34px;
+  }
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+  .sticky-box {
+    position: static;
+  }
+  .info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --nav-height: 64px;
+  }
+  .nav-links,
+  .nav-actions .btn-desktop {
+    display: none;
+  }
+  .menu-toggle {
+    display: inline-flex;
+  }
+  .hero {
+    padding: 24px 0 22px;
+  }
+  .hero-card {
+    padding: 26px 20px;
+    gap: 24px;
+  }
+  .hero-sprig-tl {
+    width: 105px;
+    opacity: 0.5;
+  }
+  .hero-sprig-br {
+    width: 115px;
+    opacity: 0.5;
+  }
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .feature-list,
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+  .detail-card,
+  .success-card {
+    padding: 20px;
+  }
+  .chat-fab .chat-fab-text {
+    display: none;
+  }
+  .chat-fab {
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    justify-content: center;
+  }
+  .demo-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
